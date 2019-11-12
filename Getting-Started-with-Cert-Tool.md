@@ -29,11 +29,13 @@ We now need to trust the certificate in our client(PaperCut) and our Payment Tra
 Most browsers will complain about self-signed certificates, so to combat this you will need to add the certificate to your OS Keystore and trust it; Double click on the PEM or PFX file that gets generated -- This will add the certificate to our OS Keystore and tell your browser this is a valid certificate --IMPORTANT: Make sure you set it as a trusted certificate, but adding it to the Trusted CA Root in Windows or by setting 'Always Trust' in Keychain Access on Mac. 
 
 Next, we need to add the certificate to our client (From step 2 onwards):
+
 https://www.papercut.com/support/resources/manuals/ng-mf/common/topics/tools-ssl-key-generation-certificate-authority-import-new.html
 
 
 We currently have two examples of how to set up your payment transaction server with TLS. 
 These can currently be found here:
+
 https://github.com/PaperCutSoftware/PaymentSystems/tree/BETA-network-payment-API/payment-gateways/network-payment-API
 
 
