@@ -26,7 +26,9 @@ NOTE: The C# module requires a PFX certificate to operate, while the python modu
 Cert-tools will do all the heavy lifting of generating valid self-signed certificates.
 We now need to trust the certificate in our client(PaperCut) and our Payment Transaction Server.
 
-Most browsers will complain about self-signed certificates, so to combat this you will need to add the certificate to your OS Keystore and trust it; Double click on the PEM or PFX file that gets generated -- This will add the certificate to our OS Keystore and tell your browser this is a valid certificate --IMPORTANT: Make sure you set it as a trusted certificate, but adding it to the Trusted CA Root in Windows or by setting 'Always Trust' in Keychain Access on Mac. 
+Most browsers will complain about self-signed certificates, so to combat this you will need to add the certificate to your OS Keystore and trust it; Double click on the PEM or PFX file that gets generated -- This will add the certificate to our OS Keystore and tell your browser this is a valid certificate 
+
+**IMPORTANT:** Make sure you set it as a trusted certificate, but adding it to the Trusted CA Root in Windows or by setting 'Always Trust' in Keychain Access on Mac. 
 
 Next, we need to add the certificate to our client (From step 2 onwards):
 
