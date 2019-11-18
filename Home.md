@@ -1,1 +1,1 @@
-[Getting Started with Cert-tool]
+[Getting Started with Cert Tool]
