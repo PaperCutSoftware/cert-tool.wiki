@@ -6,7 +6,7 @@ Cert-Tool require npm to work. This can be downloaded [here](https://www.npmjs.c
 
 ## Getting Started:
 Simply, git clone this repo
-> $ git clone git@github.com:PaperCutSoftware/cert-tool.git
+> $ git clone git<span></span>@github.com:PaperCutSoftware/cert-tool.git
 
 Navigate to the cert-tools directory
 > $ cd ~/Documents/cert-tool
@@ -17,12 +17,9 @@ Install via NPM:
 Start using cert-tools!
 > $ cert-tools --help
 
-Cert-tool is useful for simplifying an end-to-end TLS implementation, like we did with our Network Payment API.
+Cert-tool is useful for simplifying an end-to-end TLS implementation.
 
-We currently have two examples of how to set up your Web based server implementations with with TLS - in C# and Python. 
-These can currently be found here:
-
-https://github.com/PaperCutSoftware/PaymentSystems/tree/BETA-network-payment-API/payment-gateways/network-payment-API
+We currently support two popular formats: PFX and PEM.
 
 ## Using Cert-Tool
 
@@ -59,6 +56,55 @@ Options:
                   to your external IP                                   [string]
   -h, --hostname  Sets the hostname of the subject alternate name       [string]
 ```
+### Example TLS Implementations
+C# - Using ASP.NET and Kestrel
+```csharp
+var certificate = new X509Certificate2("certificate.pfx", "password");
+var host = new WebHostBuilder()
+            .UseKestrel(options =>
+                {
+
+                    options.Listen(IPAddress.Any, 5001, listenOptions =>
+                    {
+                        listenOptions.UseHttps(certificate);
+                    });
+                }
+            )
+            .UseContentRoot(Directory.GetCurrentDirectory())
+            .UseStartup<Startup>()
+            .Build();
+
+try
+{
+    host.Run();
+}
+catch (IOException io)
+{
+    // If we are here, something is wrong!
+    Console.Error.WriteLine(io.Message);
+}
+```
+Python - Using Bottle and CherryPy
+```python
+class SSLCherryPyServer(ServerAdapter):
+
+    def run(self, handler):
+        server = wsgi.Server((self.host, self.port), handler)
+        server.ssl_adapter = BuiltinSSLAdapter(
+            "certificate.pem", "key.pem")
+
+        # Restrict old TLS negotiation
+        server.ssl_adapter.context.options |= ssl.OP_NO_TLSv1
+        server.ssl_adapter.context.options |= ssl.OP_NO_TLSv1_1
+
+        try:
+            server.start()
+        finally:
+            server.stop()
+
+if __name__ == "__main__":
+    run(host="0.0.0.0", port=5001, server=SSLCherryPyServer)
+````
 
 ## Notes/Caveats
 
@@ -71,4 +117,4 @@ Options:
 * For example, if your certificate only covers localhost and you try to access the web server through 127.0.0.1, you will get an Invalid certificate error.
 
 
-If you have any questions, concerns or feedback on this tool, please send an email to integration-dev-support@papercut.com or submit a Pull Request!
+If you have any questions, concerns or feedback on this tool, please don't hestitate to create an Issue or submit a Pull Request!
