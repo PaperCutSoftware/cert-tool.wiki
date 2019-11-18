@@ -1,1 +1,1 @@
-Welcome to the cert-tool wiki!
+[Getting Started with Cert-tool]
