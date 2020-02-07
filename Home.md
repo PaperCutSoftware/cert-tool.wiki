@@ -5,17 +5,30 @@ Cert-Tool require npm to work. This can be downloaded [here](https://www.npmjs.c
 **NOTE**: At the time of writing, cert-tool is not available through npmjs.com -- But we are working hard to get this done, as soon as possible. See `Getting Started` for Installation.
 
 ## Getting Started:
+
 Simply, git clone this repo
-> $ git clone git<span></span>@github.com:PaperCutSoftware/cert-tool.git
+
+```
+$ git clone git@github.com:PaperCutSoftware/cert-tool.git
+```
 
 Navigate to the cert-tools directory
-> $ cd ~/Documents/cert-tool
 
-Install via NPM:
-> $ npm i -g
+```
+$ cd ~/Documents/cert-tool
+```
+
+Install via NPM
+
+```
+$ npm i -g
+```
 
 Start using cert-tools!
-> $ cert-tools --help
+
+```
+$ cert-tools --help
+```
 
 Cert-tool is useful for simplifying an end-to-end TLS implementation.
 
