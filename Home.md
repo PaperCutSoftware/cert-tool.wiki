@@ -27,18 +27,25 @@ We currently support two popular formats: PFX and PEM.
 E.g You are trying to generate a certificate for a local environment (i.e. localhost or 127.0.0.1)
 
 Simply,
-> $ cert-tool -t <pem|pfx> [-p <password>]
+
+```
+$ cert-tool -t <pem|pfx> [-p <password>]
+```
 
 Note -- a password **is** required for PFX format
 
 ### Advanced
 E.g You are trying to set up TLS between two entities on a Network
 
-> $ cert-tool -t <pem|pfx> [-p <password>] -i <IP of external server>
+```
+$ cert-tool -t <pem|pfx> [-p <password>] -i <IP of external server>
+```
 
 You can also use to a hostname:
 
-> $ cert-tool -t <pem|pfx> [-p <password>] -i <hostname of external server>
+```
+$ cert-tool -t <pem|pfx> [-p <password>] -i <hostname of external server>
+```
 
 ### Usage
 ```
