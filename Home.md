@@ -57,7 +57,7 @@ $ cert-tool -t <pem|pfx> [-p <password>] -i <IP of external server>
 You can also use to a hostname:
 
 ```
-$ cert-tool -t <pem|pfx> [-p <password>] -i <hostname of external server>
+$ cert-tool -t <pem|pfx> [-p <password>] -h <hostname of external server>
 ```
 
 ### Usage
