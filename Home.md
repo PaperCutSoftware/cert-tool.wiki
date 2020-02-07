@@ -27,15 +27,18 @@ We currently support two popular formats: PFX and PEM.
 E.g You are trying to generate a certificate for a local environment (i.e. localhost or 127.0.0.1)
 
 Simply,
-> $ cert-tool -t PEM/PFX -p [password required for PFX format]
+> $ cert-tool -t <pem|pfx> [-p <password>]
+
+Note -- a password **is** required for PFX format
 
 ### Advanced
 E.g You are trying to set up TLS between two entities on a Network
 
-> $ cert-tool cert-tool -t PEM/PFX -p [password required for PFX format] -i [IP of external server]
+> $ cert-tool -t <pem|pfx> [-p <password>] -i <IP of external server>
 
-You can also point to a hostname:
-> $ cert-tool cert-tool -t PEM/PFX -p [password required for PFX format] -h [Hostname of external server]
+You can also use to a hostname:
+
+> $ cert-tool -t <pem|pfx> [-p <password>] -i <hostname of external server>
 
 ### Usage
 ```
@@ -117,8 +120,9 @@ if __name__ == "__main__":
 * Make sure you set it as a trusted certificate, but adding it to the Trusted CA Root in Windows or by setting 'Always Trust' in Keychain Access on Mac.
 
 * Testing tools like Postmam also complain about self-signed certificates, to get past issues like this you may have to disable SSL verification
+
 * You will need to make sure the the certificate covers all IPs/Hostnames of the server you are trying to access. At the time of writing, you can only configure the certificate to have local endpoints, as well as one one external IP and one external hostname. 
+
 * For example, if your certificate only covers localhost and you try to access the web server through 127.0.0.1, you will get an Invalid certificate error.
 
-
-If you have any questions, concerns or feedback on this tool, please don't hestitate to create an Issue or submit a Pull Request!
+If you have any questions, concerns or feedback on this tool, please don't hesitate to create an Issue or submit a Pull Request!
